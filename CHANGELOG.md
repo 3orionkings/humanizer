@@ -2,6 +2,10 @@
 
 All notable changes to this skill are recorded here. Versions follow [semantic versioning](https://semver.org/). The skill is developed in [writing-skills](https://github.com/3orionkings/writing-skills), whose changelog has the full detail.
 
+## [2.0.1] - 2026-11-18
+
+- A Codex plugin (`.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`), so the skill installs in Codex and the ChatGPT desktop app with `codex plugin marketplace add 3orionkings/humanizer`. Codex reads skills from a folder of skill folders, so the plugin uses an exported copy in `codex/skills/humanizer/`; `tools/validate.py` checks it matches the root.
+
 ## [2.0.0] - 2026-11-18
 
 The first standalone release, exported from writing-skills 1.1.0.

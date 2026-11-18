@@ -1,0 +1,26 @@
+{
+  "name": "humanizer",
+  "version": "2.0.1",
+  "description": "Remove the signs of AI writing from text without changing what it says, and check the rewrite with a linter.",
+  "author": {
+    "name": "Emmanuel Benami",
+    "url": "https://github.com/3orionkings"
+  },
+  "homepage": "https://github.com/3orionkings/humanizer",
+  "repository": "https://github.com/3orionkings/humanizer",
+  "license": "MIT",
+  "keywords": ["humanizer", "ai-writing", "humanize-ai-text", "signs-of-ai-writing", "writing", "editing", "style"],
+  "skills": "./codex/skills/",
+  "interface": {
+    "displayName": "Humanizer",
+    "shortDescription": "Remove the signs of AI writing and keep your voice",
+    "longDescription": "Rewrites drafts so they read as written by their author: no staged contrasts, pause-for-effect closers, forced groups of three, inflated significance, AI vocabulary or chatbot residue. Every fact is kept, nothing is invented, and a linter checks the result.",
+    "developerName": "Emmanuel Benami",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/3orionkings/humanizer",
+    "defaultPrompt": [
+      "Remove the signs of AI writing from this text without changing its facts.",
+      "Make this email sound like me, not like ChatGPT."
+    ]
+  }
+}

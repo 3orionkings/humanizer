@@ -103,13 +103,22 @@ The skill has 24 patterns in seven groups:
 /plugin install humanizer@humanizer
 ```
 
-### Codex, Cursor, Gemini CLI, GitHub Copilot and other agents
+### Codex and the ChatGPT desktop app
+
+```bash
+codex plugin marketplace add 3orionkings/humanizer
+codex plugin add humanizer@humanizer
+```
+
+Or open the Plugins tab in the ChatGPT or Codex desktop app, find Humanizer and select the plus button. Start a new chat or session afterwards. Run `codex plugin marketplace upgrade humanizer` to pick up a new release.
+
+### Cursor, Gemini CLI, GitHub Copilot and other agents
 
 ```bash
 npx skills add 3orionkings/humanizer --global
 ```
 
-To target one agent, add `--agent` with its name (for example `--agent codex`). Without `--global`, the skill goes into the current project only.
+To target one agent, add `--agent` with its name (for example `--agent cursor`). Without `--global`, the skill goes into the current project only.
 
 ### Claude.ai and the Claude desktop app
 

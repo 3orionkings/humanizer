@@ -5,7 +5,8 @@
 
 - SKILL.md has front matter with name "humanizer" and a description of 1,024 characters at most
 - scripts/lint.py, references/ai-tells.md and agents/openai.yaml exist; the short description is 64 characters at most
-- the version is the same in .claude-plugin/plugin.json, .cursor-plugin/plugin.json and the newest CHANGELOG heading
+- the version is the same in the Claude, Cursor and Codex manifests and the newest CHANGELOG heading
+- codex/skills/humanizer/ is an exact copy of the root skill files
 - name, license, homepage and repository agree across the manifests
 - the README names every numbered pattern heading group in SKILL.md
 
@@ -45,19 +46,28 @@ def main():
     if not short or len(short.group(1)) > 64:
         errors.append("agents/openai.yaml short_description is missing or over 64 characters")
 
+    for rel in ("SKILL.md", "scripts/lint.py", "references/ai-tells.md", "agents/openai.yaml"):
+        copy = os.path.join("codex", "skills", "humanizer", rel)
+        if not os.path.isfile(os.path.join(ROOT, copy)) or read(copy) != read(rel):
+            errors.append("%s does not match %s (run the export, and copy agents/openai.yaml)" % (copy, rel))
+
     claude = json.loads(read(".claude-plugin/plugin.json"))
+    codex = json.loads(read(".codex-plugin/plugin.json"))
     cursor = json.loads(read(".cursor-plugin/plugin.json"))
     market = json.loads(read(".claude-plugin/marketplace.json"))
     package = json.loads(read("package.json"))
     newest = re.search(r"^## \[(\d+\.\d+\.\d+)\]", read("CHANGELOG.md"), re.M)
     versions = {"claude plugin": claude.get("version"), "cursor plugin": cursor.get("version"),
+                "codex plugin": codex.get("version"), "claude marketplace": market["plugins"][0].get("version"),
                 "CHANGELOG": newest.group(1) if newest else None}
     if len(set(versions.values())) != 1:
         errors.append("versions differ: %s" % versions)
     for key in ("name", "license", "homepage", "repository"):
         if claude.get(key) != cursor.get(key):
             errors.append("%s differs between the Claude and Cursor manifests" % key)
-    if claude.get("description") != cursor.get("description") or claude.get("description") != market["plugins"][0].get("description"):
+    if codex.get("skills") != "./codex/skills/":
+        errors.append(".codex-plugin/plugin.json must point skills at ./codex/skills/")
+    if claude.get("description") != cursor.get("description") or claude.get("description") != codex.get("description") or claude.get("description") != market["plugins"][0].get("description"):
         errors.append("plugin descriptions differ between manifests")
     if package.get("license") != claude.get("license"):
         errors.append("package.json license differs")

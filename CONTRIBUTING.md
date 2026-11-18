@@ -9,6 +9,7 @@ The humanizer is developed in [writing-skills](https://github.com/3orionkings/wr
 - `SKILL.md`
 - `scripts/lint.py`
 - `references/ai-tells.md`
+- the copies of those three under `codex/skills/humanizer/`
 - `tests/lint_cases.json`, `tests/vocab_catalogue.json` and `tests/cases/`
 
 A pull request that changes them is welcome, and it is ported to writing-skills before it lands here. Everything else (this README, the manifests, CI, the issue templates and `tools/validate.py`) belongs to this repository and can be changed directly.

@@ -1,0 +1,7 @@
+# Codex and ChatGPT display metadata. The skill itself is SKILL.md.
+interface:
+  display_name: "Humanizer"
+  short_description: "Remove the signs of AI writing and keep your voice"
+  default_prompt: "Use $humanizer to remove the signs of AI writing from this text without changing its facts."
+policy:
+  allow_implicit_invocation: true
