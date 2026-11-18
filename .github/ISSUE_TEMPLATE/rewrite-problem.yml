@@ -1,0 +1,44 @@
+name: Bad rewrite
+description: The output kept a tell, lost or invented a fact, or changed something that was fine.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - A tell is still there
+        - A fact was lost or altered
+        - A fact was invented
+        - Something that was fine got changed
+        - The linter flagged ordinary writing
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Your original
+      description: What you gave the skill, with anything private taken out.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Agent and model
+      placeholder: "Codex, GPT-5.6 / Claude Code, Sonnet 5.5"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What came back
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What you wanted
+      description: Point to the bad sentence and show how you would have written it.
+    validations:
+      required: true

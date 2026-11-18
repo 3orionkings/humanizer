@@ -1,0 +1,14 @@
+{
+  "name": "humanizer",
+  "description": "Remove the signs of AI writing from text without changing what it says, and check the rewrite with a linter.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Emmanuel Benami",
+    "url": "https://github.com/3orionkings"
+  },
+  "homepage": "https://github.com/3orionkings/humanizer",
+  "repository": "https://github.com/3orionkings/humanizer",
+  "license": "MIT",
+  "keywords": ["humanizer", "ai-writing", "humanize-ai-text", "signs-of-ai-writing", "writing", "editing", "style", "agent-skills"],
+  "skills": ["./"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "humanizer",
+  "private": true,
+  "description": "Remove the signs of AI writing from text without changing what it says, and check the rewrite with a linter.",
+  "license": "MIT",
+  "repository": "github:3orionkings/humanizer",
+  "keywords": ["pi-package", "humanizer", "ai-writing"],
+  "pi": {
+    "skills": ["./"]
+  }
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: My text still scores as AI on a detector
+    url: https://github.com/3orionkings/humanizer#limits
+    about: The skill is written for human readers, not to beat detectors. See Limits in the README.

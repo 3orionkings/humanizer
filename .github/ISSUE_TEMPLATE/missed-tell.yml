@@ -1,0 +1,25 @@
+name: Missed tell
+description: Report AI-sounding text that the skill or its linter lets through.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: sample
+    attributes:
+      label: The text
+      description: Paste a real passage that shows it, with anything private taken out.
+    validations:
+      required: true
+  - type: textarea
+    id: rewrite
+    attributes:
+      label: Your version
+      description: The same passage the way you would have written it.
+    validations:
+      required: true
+  - type: textarea
+    id: nearest
+    attributes:
+      label: Nearest pattern
+      description: Which of the 24 patterns comes closest, and what does it miss? Leave blank if you are not sure.
+    validations:
+      required: false
