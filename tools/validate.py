@@ -3,7 +3,7 @@
 
     python3 tools/validate.py
 
-- SKILL.md has front matter with name "humanizer" and a description of 1,024 characters at most
+- SKILL.md has front matter with name "humanizer" and a single-quoted description of 1,024 characters at most
 - scripts/lint.py, references/ai-tells.md and agents/openai.yaml exist; the short description is 64 characters at most
 - the version is the same in the Claude, Cursor and Codex manifests and the newest CHANGELOG heading
 - codex/skills/humanizer/ is an exact copy of the root skill files
@@ -37,8 +37,18 @@ def main():
         desc = re.search(r"^description:\s*(.+)$", fm.group(1), re.M)
         if not name or name.group(1).strip().strip('"') != "humanizer":
             errors.append("SKILL.md name must be humanizer")
-        if not desc or len(desc.group(1)) > 1024:
-            errors.append("SKILL.md description is missing or over 1,024 characters")
+        if not desc:
+            errors.append("SKILL.md has no description")
+        else:
+            value = desc.group(1).strip()
+            if re.match(r"^'(?:[^']|'')*'$", value):
+                value = value[1:-1].replace("''", "'")
+            else:
+                # Unquoted, a colon and a space ("Not for: code") is invalid YAML, and strict
+                # installers skip the skill.
+                errors.append("SKILL.md description must be in single quotes, with apostrophes doubled")
+            if len(value) > 1024:
+                errors.append("SKILL.md description is over 1,024 characters")
     for rel in ("scripts/lint.py", "references/ai-tells.md", "agents/openai.yaml", "LICENSE", "README.md"):
         if not os.path.isfile(os.path.join(ROOT, rel)):
             errors.append("missing %s" % rel)
