@@ -1,6 +1,6 @@
 {
   "name": "humanizer",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Remove the signs of AI writing from text without changing what it says, and check the rewrite with a linter.",
   "author": {
     "name": "Emmanuel Benami",
